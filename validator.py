@@ -57,7 +57,7 @@ class ReplyValidator:
         self.allow, self.min_logprob = allow, min_logprob
         self.min_word_ok, self.max_chars = min_word_ok, max_chars
         self.tok = AutoTokenizer.from_pretrained(base)
-        self.lm = TFAutoModelForCausalLM.from_pretrained(base)   # pretrained, never fine-tuned
+        self.lm = TFAutoModelForCausalLM.from_pretrained(base, use_safetensors=False)  # pretrained, never fine-tuned
 
     def fluency(self, history, reply_text):
         prompt = "".join(f"{'Me' if w == 'me' else 'Them'}: {plain(t)}\n" for w, t in history[-6:]) + "Them:"

@@ -13,7 +13,7 @@ import tensorflow as tf
 from transformers import AutoTokenizer, TFAutoModelForCausalLM
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--data", default="~/Documents/CS_Projects/TrollBot/data/processed")
+ap.add_argument("--data", default="~/CS_ProjectsWSL/Personal_Projects/TrollBot/data/processed")
 ap.add_argument("--base", default="distilgpt2")
 ap.add_argument("--out", default="models/them_v2")
 ap.add_argument("--epochs", type=int, default=4)
@@ -24,7 +24,7 @@ data = os.path.expanduser(args.data)
 
 cfg = json.load(open(os.path.join(data, "config.json")))
 tok = AutoTokenizer.from_pretrained(os.path.join(data, "tokenizer"))
-model = TFAutoModelForCausalLM.from_pretrained(args.base)
+model = TFAutoModelForCausalLM.from_pretrained(args.base, use_safetensors=False)
 model.resize_token_embeddings(len(tok))             # room for <me>, <them>, <image>, <len_*> ...
 model.config.pad_token_id = cfg["pad_id"]
 model.config.eos_token_id = cfg["eos_id"]
