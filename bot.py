@@ -20,7 +20,7 @@ from transformers import AutoTokenizer, TFAutoModelForCausalLM
 from validator import ReplyValidator, build_allowlist, plain, ATT
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--model", default="models/them_v2")
+ap.add_argument("--model", default="models/respond_v2")
 ap.add_argument("--data", default="~/CS_ProjectsWSL/Personal_Projects/TrollBot/data/processed")
 ap.add_argument("--base", default="distilgpt2", help="pretrained validator model")
 ap.add_argument("--n", type=int, default=12, help="candidates per round (split across the 3 length tags)")

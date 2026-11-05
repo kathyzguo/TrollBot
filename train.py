@@ -15,7 +15,7 @@ from transformers import AutoTokenizer, TFAutoModelForCausalLM
 ap = argparse.ArgumentParser()
 ap.add_argument("--data", default="~/CS_ProjectsWSL/Personal_Projects/TrollBot/data/processed")
 ap.add_argument("--base", default="distilgpt2")
-ap.add_argument("--out", default="models/them_v2")
+ap.add_argument("--out", default="models/respond_v2")
 ap.add_argument("--epochs", type=int, default=4)
 ap.add_argument("--batch", type=int, default=8)
 ap.add_argument("--lr", type=float, default=1e-4)   # a bit higher: the new special-token embeddings start random

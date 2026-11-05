@@ -24,6 +24,11 @@ EXT = {
     "<audio>": {".mp3", ".m4a", ".wav", ".ogg", ".caf", ".aac", ".opus"},
 }
 
+SWAP_ROLES = True   # True: model learns to reply as YOU; False: as the other person
+
+def who_of(is_me):
+    return ("them" if is_me else "me") if SWAP_ROLES else ("me" if is_me else "them")
+
 def att_token(name):
     if name == "sticker":
         return "<sticker>"
@@ -87,7 +92,7 @@ def load_imessage():
     df = df[df.reaction_type == 0]
     out = []
     for r in df.itertuples():
-        who = "me" if r.is_from_me else "them"
+        who = who_of(bool(r.is_from_me))
         text = clean(r.text if isinstance(r.text, str) else "")
         raws = parse_paths(r.attachments) if isinstance(r.attachments, str) else []
         text = add_attachments(text, [(p, p) for p in raws], who)
@@ -107,7 +112,7 @@ def load_discord():
             a = m["author"]
             if a.get("isBot"):
                 continue
-            who = "them" if DISCORD_THEM in (a.get("name"), a.get("nickname")) else "me"
+            who = who_of(DISCORD_THEM not in (a.get("name"), a.get("nickname")))
             atts = [(x.get("fileName") or x.get("url"), x.get("url")) for x in m.get("attachments", [])]
             atts += [("sticker", None) for _ in m.get("stickers", [])]
             text = add_attachments(clean(m.get("content")), atts, who, base_dir)
