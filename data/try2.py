@@ -1,7 +1,7 @@
 import sqlite3, shutil, os, csv
 from datetime import datetime, timezone
 
-PERSON = "REMOVED"   # digits of their phone number (no +1/dashes), or their email
+PERSON = ""   # digits of their phone number (no +1/dashes), or their email
 OUT = "."
 
 SRC = os.path.expanduser("~/Desktop/chat.db")

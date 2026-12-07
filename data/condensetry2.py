@@ -8,7 +8,7 @@ from transformers import AutoTokenizer
 BASE = os.path.expanduser("~/Documents/CS_Projects/TrollBot/data")
 IMSG_CSV = os.path.join(BASE, "messages.csv")
 DISCORD_GLOB = os.path.join(BASE, "discord.json")   # DiscordChatExport JSON file(s)
-DISCORD_THEM = "REMOVED"    # their author "name" or "nickname" in the Discord export
+DISCORD_THEM = ""    # their author "name" or "nickname" in the Discord export
 # folders searched (by file name) for the downloaded attachment files -- adjust to your layout
 ATT_DIRS = [os.path.join(BASE, "attachments"), os.path.join(BASE, "discord")]
 OUT_DIR = os.path.join(BASE, "processed")

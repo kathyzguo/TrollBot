@@ -5,7 +5,7 @@ import os
 # Make sure you copy chat.db to a safe folder like Desktop first
 source_db_path = os.path.expanduser('~/Desktop/chat.db') 
 output_db_path = os.path.expanduser('~/Documents/CS_Projects/TrollBot/data/imsg.db')
-target_contact = '+1REMOVED'  # <-- Replace with your target phone number or email
+target_contact = ""
 
 # 2. THE SQL QUERY TO EXTRACT THE SPECIFIC CHAT
 query = """

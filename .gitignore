@@ -4,5 +4,6 @@ data/discord.json
 data/imsg.db
 data/iMsgCOMP.db
 data/messages.csv
+data/chat.db
 
 models
